@@ -13,7 +13,6 @@ import static helpers.TestDataLoader.get;
 
 public class SignInPage extends BasePage {
 
-    // --- Локаторы страницы входа ---
     private final SelenideElement QASE_LOGO =
             $x("//h1[text()='Login to your account']/preceding-sibling::div//*[name()='svg']");
     private final SelenideElement LOGIN_TITLE =
@@ -53,31 +52,24 @@ public class SignInPage extends BasePage {
     private final SelenideElement CREATE_ACCOUNT_LINK =
             $x("//p/a[normalize-space()='Create an account']");
 
-    // --- Хост Shadow DOM для Privacy Settings ---
     private final SelenideElement PRIVACY_SHADOW_HOST = $("#usercentrics-root");
 
-    // --- Открытие страницы ---
     public SignInPage openPage() {
         open(get("base.url") + get("base.url.login"));
         return this;
     }
 
-    // --- Нажатие Accept внутри Shadow DOM ---
     public SignInPage acceptPrivacy() {
-        // Ждём появления хоста Shadow DOM
         PRIVACY_SHADOW_HOST.shouldBe(Condition.visible, Duration.ofSeconds(10));
 
-        // Кликаем по кнопке Accept внутри Shadow DOM через shadowCss
         $(shadowCss("#accept", "#usercentrics-root"))
                 .shouldBe(Condition.clickable, Duration.ofSeconds(10))
                 .click();
 
-        // Ждём, пока окно Privacy Settings исчезнет
         PRIVACY_SHADOW_HOST.shouldNot(Condition.visible, Duration.ofSeconds(10));
         return this;
     }
 
-    // --- Основные действия ---
     public SignInPage setEmail(String email) {
         EMAIL_INPUT.setValue(email);
         return this;
@@ -93,7 +85,6 @@ public class SignInPage extends BasePage {
         SIGN_IN_BUTTON.click();
     }
 
-    // --- Пароль ---
     public SignInPage clickShowPassword() {
         SHOW_PASSWORD_BUTTON.click();
         return this;
@@ -104,7 +95,6 @@ public class SignInPage extends BasePage {
         return this;
     }
 
-    // --- Remember me ---
     public SignInPage clickRememberMe() {
         REMEMBER_ME_CHECKBOX.click();
         return this;
@@ -120,7 +110,6 @@ public class SignInPage extends BasePage {
         return this;
     }
 
-    // --- Сторонние провайдеры ---
     public SignInPage clickGoogleLogin() {
         GOOGLE_LOGIN_BUTTON.click();
         return this;
@@ -131,12 +120,10 @@ public class SignInPage extends BasePage {
         return this;
     }
 
-    // --- Переход к регистрации ---
     public void clickCreateAccount() {
         CREATE_ACCOUNT_LINK.click();
     }
 
-    // --- Проверки видимости ---
     public SignInPage shouldHaveLoginTitle() {
         LOGIN_TITLE.shouldBe(Condition.visible);
         return this;
